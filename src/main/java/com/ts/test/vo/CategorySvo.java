@@ -9,33 +9,25 @@ import java.util.List;
 
 public class CategorySvo {
 
-    @Data
-    @Builder
-    @NoArgsConstructor
-    @AllArgsConstructor
+    @Data @Builder @NoArgsConstructor @AllArgsConstructor
     public static class Input {
         private Long id;
-        private String searchType;
+        private String startDate;
+        private String endDate;
+        private String creator;
+        private String remark;
         private String keyword;
-        private String sortOrder;
-        private Integer page;
-        private Integer size;
     }
 
-    @Data
-    @Builder
-    @NoArgsConstructor
-    @AllArgsConstructor
+    @Data @Builder @NoArgsConstructor @AllArgsConstructor
     public static class Output {
         private String id;
         private String categoryName;
         private List<CategoryList> categoryList;
+        private String registerDate;
     }
 
-    @Data
-    @Builder
-    @NoArgsConstructor
-    @AllArgsConstructor
+    @Data @Builder @NoArgsConstructor @AllArgsConstructor
     public static class CategoryList {
         private String menuId;
         private String menuDp1;

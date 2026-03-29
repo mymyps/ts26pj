@@ -10,17 +10,40 @@ import java.util.stream.Collectors;
 
 public class CategoryCvo {
 
+    /**
+     * 공통 검색 베이스 클래스 (재사용성)
+     */
     @Data
-    @Builder
     @NoArgsConstructor
     @AllArgsConstructor
-    public static class Input {
-        private Long id;
-        private String searchType;
+    public static class BaseInput {
+        private String startDate;
+        private String endDate;
         private String keyword;
-        private String sortOrder;
-        private Integer page;
-        private Integer size;
+    }
+
+    /**
+     * 일반 카테고리 전용 Input
+     */
+    @Data
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @Builder
+    public static class GeneralInput extends BaseInput {
+        private String type;
+    }
+
+    /**
+     * 특별 카테고리 전용 Input (필드 확장)
+     */
+    @Data
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @Builder
+    public static class SpecialInput extends BaseInput {
+        private Long id;
+        private String creator;
+        private String remark;
     }
 
     @Data
@@ -31,19 +54,14 @@ public class CategoryCvo {
         private String id;
         private String categoryName;
         private List<CategoryList> categoryList;
+        private String displayDate;
 
-        /**
-         * SVO -> CVO 변환 및 복잡한 계산 로직을 담당하는 팩토리 메서드
-         */
         public static Output from(CategorySvo.Output svo) {
             if (svo == null) return null;
-
-            // 예시: 여기서 복잡한 데이터 가공 및 계산 수행
-            String finalName = svo.getCategoryName() + " [WEB-DISPLAY]";
-
             return Output.builder()
                     .id(svo.getId())
-                    .categoryName(finalName)
+                    .categoryName(svo.getCategoryName() + " [WEB-DISPLAY]")
+                    .displayDate("[Special Date: " + svo.getRegisterDate() + "]")
                     .categoryList(svo.getCategoryList().stream()
                             .map(CategoryList::from)
                             .collect(Collectors.toList()))
@@ -62,13 +80,9 @@ public class CategoryCvo {
 
         public static CategoryList from(CategorySvo.CategoryList svoItem) {
             if (svoItem == null) return null;
-
-            // 예시: 상위와 하위 메뉴 명칭을 결합하는 복잡한 로직이 있다고 가정
-            String combinedDp = svoItem.getMenuDp1() + " > " + svoItem.getMenuDp2();
-
             return CategoryList.builder()
                     .menuId(svoItem.getMenuId())
-                    .menuDp1(combinedDp)
+                    .menuDp1(svoItem.getMenuDp1() + " > " + svoItem.getMenuDp2())
                     .menuDp2(svoItem.getMenuDp2())
                     .build();
         }
